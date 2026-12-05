@@ -101,6 +101,12 @@
           </aside>
         {/if}
       </div>
+
+      {#if hero.image}
+        <div class="ui:mt-12 ui:border ui:border-[var(--landing-border)]">
+          <img src={hero.image} alt="" class="ui:w-full ui:h-auto ui:block" />
+        </div>
+      {/if}
     </div>
   </section>
 </EditableLandingSection>
