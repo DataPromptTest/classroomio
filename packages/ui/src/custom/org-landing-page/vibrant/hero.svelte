@@ -61,10 +61,19 @@
     </div>
   </section>
 
-  <div
-    aria-hidden="true"
-    class="ui:h-[180px] ui:md:h-[220px]"
-    style="
+  {#if hero.image}
+    <div class="ui:px-6 ui:md:px-8 ui:pb-16 ui:md:pb-24 ui:bg-[var(--landing-bg)]">
+      <img
+        src={hero.image}
+        alt=""
+        class="ui:block ui:w-full ui:max-w-[1320px] ui:h-auto ui:mx-auto ui:rounded-xl ui:border ui:border-[var(--landing-border)]"
+      />
+    </div>
+  {:else}
+    <div
+      aria-hidden="true"
+      class="ui:h-[180px] ui:md:h-[220px]"
+      style="
       background: linear-gradient(
         to bottom,
         var(--landing-bg) 0%,
@@ -75,5 +84,6 @@
         var(--landing-accent) 100%
       );
     "
-  ></div>
+    ></div>
+  {/if}
 </EditableLandingSection>
