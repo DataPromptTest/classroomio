@@ -41,6 +41,15 @@
       : []
   );
 
+  const featuredGradientStyle = `
+    height: 480px;
+    background:
+      radial-gradient(60% 80% at 20% 30%, #b8a877 0%, transparent 60%),
+      radial-gradient(50% 60% at 80% 70%, #6b7a4a 0%, transparent 65%),
+      radial-gradient(40% 50% at 50% 50%, #d4c89a 0%, transparent 70%),
+      linear-gradient(135deg, #8a9460 0%, #c4a878 50%, #8b7a4f 100%);
+  `;
+
   function formatCost(cost?: number, currency = 'USD'): string {
     if (!cost) return labels?.freeLabel ?? 'Free';
     return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(cost);
@@ -114,25 +123,22 @@
           {@const seats = featured.totalStudents ?? 0}
           <div
             class="ui:relative ui:overflow-hidden ui:rounded-xl"
-            style="
-              height: 480px;
-              background:
-                radial-gradient(60% 80% at 20% 30%, #b8a877 0%, transparent 60%),
-                radial-gradient(50% 60% at 80% 70%, #6b7a4a 0%, transparent 65%),
-                radial-gradient(40% 50% at 50% 50%, #d4c89a 0%, transparent 70%),
-                linear-gradient(135deg, #8a9460 0%, #c4a878 50%, #8b7a4f 100%);
-            "
+            style={hero.image ? 'height: 480px;' : featuredGradientStyle}
           >
-            <div
-              class="ui:pointer-events-none ui:absolute ui:inset-0"
-              style="
-                background-image:
-                  repeating-linear-gradient(45deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 4px),
-                  repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 6px);
-                mix-blend-mode: overlay;
-              "
-              aria-hidden="true"
-            ></div>
+            {#if hero.image}
+              <img src={hero.image} alt="" class="ui:absolute ui:inset-0 ui:w-full ui:h-full ui:object-cover" />
+            {:else}
+              <div
+                class="ui:pointer-events-none ui:absolute ui:inset-0"
+                style="
+                  background-image:
+                    repeating-linear-gradient(45deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 4px),
+                    repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 6px);
+                  mix-blend-mode: overlay;
+                "
+                aria-hidden="true"
+              ></div>
+            {/if}
 
             <div
               class="ui:absolute ui:left-1/2 ui:top-1/2 ui:-translate-x-1/2 ui:-translate-y-1/2 ui:w-[84%] ui:overflow-hidden ui:rounded-[10px] ui:bg-[var(--landing-card)]"
@@ -199,6 +205,15 @@
           </div>
         {/if}
       </div>
+      {#if hero.image && !featured}
+        <div class="ui:mt-12 ui:max-w-3xl ui:mx-auto">
+          <img
+            src={hero.image}
+            alt=""
+            class="ui:w-full ui:h-auto ui:rounded-xl ui:border ui:border-[var(--landing-border)]"
+          />
+        </div>
+      {/if}
     </div>
   </section>
 </EditableLandingSection>
